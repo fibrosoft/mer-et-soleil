@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Visite virtuelle — Mer et Soleil</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/pannellum-2.5.6/pannellum.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/tour.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--sea-900)}
+.vhead{display:flex;align-items:center;gap:var(--s4);padding:max(var(--s2),env(safe-area-inset-top)) max(var(--s4),env(safe-area-inset-right)) var(--s2) max(var(--s4),env(safe-area-inset-left));background:var(--sea-900);color:var(--on-dark);border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.vhead .logo{color:var(--on-dark)}
+.vhead .right{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.vhead .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--on-dark-muted);font-size:14px;text-decoration:none;white-space:nowrap}
+.vhead .retour:hover{color:var(--on-dark);text-decoration:underline;text-underline-offset:4px}
+.vhead .retour svg{width:18px;height:18px}
+.switch{display:inline-flex;padding:3px;border-radius:var(--radius);background:rgba(255,255,255,.08)}
+.switch button{min-height:40px;padding:0 var(--s4);border:0;border-radius:4px;background:transparent;color:var(--on-dark);cursor:pointer;font-size:14px}
+.switch button[aria-pressed="true"]{background:var(--stone);color:var(--sea-900);font-weight:600}
+@media (max-width:640px){
+  .vhead{gap:var(--s2) var(--s3)}
+  .vhead .right{display:contents}
+  .vhead .exit{margin-left:auto;padding:0 var(--s3)}
+  .vhead .retour{margin-left:auto}.vhead .retour:not([hidden]) ~ .exit{margin-left:0}
+  .vhead:has(.retour:not([hidden])) .logo small{display:none}
+  .vhead .exit .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .switch{order:3;width:100%;margin-bottom:var(--s1)}.switch button{flex:1;min-height:44px}
+  .tour-bar .note{font-size:12px}
+}
+
+/* gate */
+.gate{flex:1;display:grid;place-items:center;padding:var(--s7) var(--gutter);background:var(--sea-900) linear-gradient(rgba(10,28,38,.76),rgba(10,28,38,.86));background-image:linear-gradient(rgba(10,28,38,.76),rgba(10,28,38,.86)),url(img/residence-salon-1200.webp);background-size:cover;background-position:50% 40%;color:var(--on-dark)}
+.card{width:100%;max-width:460px}
+.card h1{font-size:var(--fs-h2)}
+.card .form{margin-top:var(--s6)}
+.code-input{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.gate .row{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center;margin-top:var(--s5)}
+.gate .btn-primary{width:100%}
+.gate hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:var(--s6) 0 var(--s4)}
+.alert{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--radius);background:rgba(255,180,168,.12);border:1px solid rgba(255,180,168,.4);color:#FFDAD3;font-size:15px}
+.alert svg{flex:none;width:20px;height:20px;margin-top:2px}
+.access-ok{font-size:var(--fs-xs);color:var(--on-dark-muted)}
+#tourWrap{flex:1;min-height:0;display:flex;flex-direction:column}
+@media (max-height:460px){.vhead{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}.vhead .switch button{min-height:40px}}
+</style>
+<style>.demo-note{margin:0;padding:7px 16px;background:#0b2a38;color:#fff;font-size:13px;line-height:1.35;text-align:center;border-top:1px solid rgba(255,255,255,.25)}body:not(.dark)>.demo-note{position:fixed;inset:auto 0 0;z-index:45;padding-bottom:max(7px,env(safe-area-inset-bottom))}body:not(.dark){padding-bottom:34px}.wa-fab{margin-bottom:30px}.stick .hero-meta,.hero-meta,.hint{bottom:calc(var(--s5) + 34px)}@media (max-width:560px){.demo-note{font-size:12px}body:not(.dark){padding-bottom:48px}}</style>
+</head>
+<body class="dark">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="vhead">
+  <a class="logo" href="index.html">Mer et Soleil <small>Oran</small></a>
+  <div class="right">
+    <a class="retour" id="retour" href="logements.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour au plan</a>
+    <div class="switch" id="switch" role="group" aria-label="Choisir le bien" hidden></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="flex:1;display:flex;flex-direction:column;min-height:0">
+  <div id="tourWrap">
+    <div class="tour" id="tour" aria-label="Visite 360°">
+      <div class="tour-stage">
+        <div class="tour-view" role="application" aria-roledescription="visite panoramique 360°" aria-label="Vue panoramique : glissez pour regarder autour de vous"></div>
+        <div class="tour-top">
+          <div class="tour-place" aria-live="polite">
+            <span class="prop" id="propName"></span>
+            <p class="tour-room-name"></p>
+          </div>
+          <div class="tour-tools">
+            <button class="icon-btn" type="button" data-act="plan" aria-expanded="false" aria-controls="miniPlan" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 13h7M11 4v5M11 13v7M15 13h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lbl">Plan</span></button>
+            <button class="icon-btn" type="button" data-act="gyro" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span class="lbl">Gyroscope</span></button>
+            <button class="icon-btn" type="button" data-act="fullscreen" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lbl">Plein écran</span></button>
+          </div>
+        </div>
+        <div class="mini-plan" id="miniPlan" hidden></div>
+        <nav class="tour-rooms" aria-label="Pièces"></nav>
+        <div class="tour-loader" hidden><span><i aria-hidden="true"></i>Chargement de la pièce…</span></div>
+        <div class="tour-error" role="alert" hidden></div>
+      </div>
+      <div class="tour-bar">
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="index.html#contact">Demander une visite réelle</a>
+          <a class="btn btn-secondary btn-sm" id="wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.5c.5 2.3 2.2 4 4.5 4.6l1.2-1.1 1.8.8-.3 1.6c-3.6.4-7.6-3.5-7.2-7.2l1.6-.3.8 1.8z" fill="currentColor"/></svg>
+            WhatsApp</a>
+        </div>
+        <p class="note" id="accessNote"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="vendor/pannellum-2.5.6/pannellum.js"></script>
+<script src="tours/tours.js"></script>
+<script src="assets/js/access.js"></script>
+<script src="assets/js/tour.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var current = null, tour = null, access = { biens: ['F4', 'F3', 'F1'] };
+
+  function openTour(pref) {
+    var sw = $('#switch'); sw.innerHTML = '';
+    sw.hidden = access.biens.length < 2;
+    access.biens.forEach(function (id) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = MES.BIENS[id].label; b.dataset.bien = id;
+      b.addEventListener('click', function () { load(id); });
+      sw.appendChild(b);
+    });
+    var ref = new URLSearchParams(location.search).get('ref'), r = $('#retour');
+    r.hidden = !/^[A-E]-\d{2}-\d{2}$/.test(ref || ''); if (!r.hidden) r.href = 'logements.html#' + ref;
+    $('#accessNote').textContent = r.hidden ? 'Visite en accès libre.' : 'Logement ' + ref + ' : visite de l’appartement témoin.';
+    load(access.biens.indexOf(pref) >= 0 ? pref : access.biens[0]);
+  }
+
+  function load(id) {
+    if (current === id) return;
+    current = id;
+    if (tour) tour.destroy();
+    $('#propName').textContent = MES_TOURS[id].label;
+    document.title = MES_TOURS[id].label + ' — Visite virtuelle — Mer et Soleil';
+    $('#switch').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.bien === id ? 'true' : 'false'); });
+    $('#wa').href = MES.waLink(MES.WHATSAPP_AGENCE, 'Bonjour, je viens de visiter en 360° le ' + MES.BIENS[id].label + ' de la résidence Mer et Soleil et je souhaite plus d’informations.');
+    tour = new MESTour({ root: $('#tour'), property: MES_TOURS[id] });
+  }
+
+  openTour((new URLSearchParams(location.search).get('bien') || '').toUpperCase());
+})();
+</script>
+<p class="demo-note" role="note"><b>Version de démonstration.</b> Prix, disponibilités et avancement du chantier sont des exemples.</p>
+</body>
+</html>

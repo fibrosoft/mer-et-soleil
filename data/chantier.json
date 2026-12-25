@@ -1,0 +1,139 @@
+{
+ "_note": "Valeurs de départ. Le statut, les prix et l'avancement se modifient depuis l'espace agent.",
+ "updatedAt": "2026-11-28",
+ "deliveryDate": "2028-09-30",
+ "deliveryLabel": "3e trimestre 2028",
+ "global": 46,
+ "towers": [
+  {
+   "id": "A",
+   "progress": 62
+  },
+  {
+   "id": "B",
+   "progress": 55
+  },
+  {
+   "id": "C",
+   "progress": 44
+  },
+  {
+   "id": "D",
+   "progress": 38
+  },
+  {
+   "id": "E",
+   "progress": 31
+  }
+ ],
+ "phases": [
+  {
+   "id": "etudes",
+   "name": "Études & permis",
+   "status": "terminé",
+   "start": "2024-01-15",
+   "end": "2024-09-30",
+   "text": "Études de sol, conception architecturale et obtention du permis de construire."
+  },
+  {
+   "id": "terrassement",
+   "name": "Terrassement",
+   "status": "terminé",
+   "start": "2024-10-07",
+   "end": "2025-02-28",
+   "text": "Préparation du terrain sur le plateau et création des accès de chantier."
+  },
+  {
+   "id": "fondations",
+   "name": "Fondations",
+   "status": "terminé",
+   "start": "2025-01-20",
+   "end": "2025-07-31",
+   "text": "Fondations profondes des cinq tours et du socle des jardins."
+  },
+  {
+   "id": "gros-oeuvre",
+   "name": "Gros œuvre",
+   "status": "en cours",
+   "start": "2025-06-02",
+   "end": "2027-03-31",
+   "text": "Structure béton des tours, étage par étage. Tour A au 12e étage."
+  },
+  {
+   "id": "facades",
+   "name": "Façades & menuiseries",
+   "status": "en cours",
+   "start": "2026-10-05",
+   "end": "2027-09-30",
+   "text": "Balcons courbes, garde-corps vitrés et grandes baies sur les premières tours."
+  },
+  {
+   "id": "second-oeuvre",
+   "name": "Second œuvre",
+   "status": "à venir",
+   "start": "2027-03-01",
+   "end": "2028-03-31",
+   "text": "Cloisons, électricité, plomberie, sols et finitions intérieures."
+  },
+  {
+   "id": "exterieurs",
+   "name": "Aménagements extérieurs",
+   "status": "à venir",
+   "start": "2027-10-01",
+   "end": "2028-06-30",
+   "text": "Jardin suspendu, piscine, plantations et cheminements."
+  },
+  {
+   "id": "livraison",
+   "name": "Livraison prévue",
+   "status": "à venir",
+   "start": "2028-09-30",
+   "end": "2028-09-30",
+   "text": "Remise des clés aux propriétaires, tour par tour."
+  }
+ ],
+ "updates": [
+  {
+   "month": "2026-11",
+   "date": "2026-11-28",
+   "title": "Premières façades sur la tour A",
+   "text": "Les premiers balcons courbes et garde-corps vitrés sont posés sur la tour A. La structure de la tour B atteint le 10e étage.",
+   "photos": []
+  },
+  {
+   "month": "2026-10",
+   "date": "2026-10-30",
+   "title": "Tour A : 12e étage",
+   "text": "Le gros œuvre de la tour A atteint le 12e étage. Démarrage du lot façades et des menuiseries extérieures.",
+   "photos": []
+  },
+  {
+   "month": "2026-09",
+   "date": "2026-09-29",
+   "title": "Le socle des jardins prend forme",
+   "text": "Les terrasses plantées du socle sont coulées. Les tours C et D passent le 6e étage.",
+   "photos": []
+  },
+  {
+   "month": "2026-08",
+   "date": "2026-08-31",
+   "title": "Deuxième grue sur le site",
+   "text": "Une deuxième grue à tour est installée pour accélérer les tours D et E. Le chantier reste ouvert tout l’été.",
+   "photos": []
+  },
+  {
+   "month": "2026-07",
+   "date": "2026-07-30",
+   "title": "Tour E : sortie de terre",
+   "text": "Les premiers niveaux de la tour E sont coulés. Les cinq tours sont désormais en élévation.",
+   "photos": []
+  },
+  {
+   "month": "2026-06",
+   "date": "2026-06-30",
+   "title": "Visite de chantier des premiers acquéreurs",
+   "text": "Une visite guidée a réuni les premiers acquéreurs sur le plateau. Tour A au 8e étage.",
+   "photos": []
+  }
+ ]
+}

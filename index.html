@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mer et Soleil — Résidences face à la mer, Oran</title>
+<meta name="description" content="Mer et Soleil : résidences face à la Méditerranée sur la corniche d'Oran. Visite virtuelle 360°.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* polices servies par le site : aucune attente d'un serveur externe à l'ouverture */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:100% 125%;font-display:swap;src:url(assets/fonts/archivo.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-italic.woff2) format('woff2')}
+/* ---------- navigation ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background-color var(--t) var(--ease),color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(180deg,rgba(8,20,26,.45),transparent);pointer-events:none;transition:opacity var(--t)}
+.nav.solid{background:rgba(247,244,238,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav.solid::before{opacity:0}
+.nav:not(.solid) :focus-visible{outline-color:#fff}
+.nav .wrap{position:relative;display:flex;align-items:center;gap:var(--s6);min-height:72px;max-width:none}
+.nav nav{margin-left:auto}
+.links{display:flex;gap:var(--s2);margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);text-decoration:none;font-size:15px;opacity:.9;transition:opacity var(--t-fast)}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:var(--radius)}
+.burger svg{width:24px;height:24px}
+.menu{position:fixed;inset:72px 0 auto;z-index:49;background:var(--stone);color:var(--ink);padding:var(--s4) var(--gutter) var(--s6);box-shadow:0 12px 24px rgba(14,39,51,.12);border-top:1px solid var(--line)}
+.menu ul{list-style:none;margin:0 0 var(--s5);padding:0}
+.menu a:not(.btn){display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+.menu .btn{width:100%}
+@media (max-width:900px){.links{display:none}.burger{display:inline-flex;align-items:center;justify-content:center}.nav .wrap{gap:var(--s3)}}
+@media (max-width:560px){.nav-cta{display:none}}
+@media (min-width:901px){.menu{display:none!important}}
+
+/* ---------- hero: scroll flight ---------- */
+#hero{height:900vh;position:relative;background:#2a2420;color:#fff}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#2a2420}
+#cv,.poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 22%,transparent 48%,rgba(0,0,0,.55))}
+.st{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(72px,12vh,120px);pointer-events:none;visibility:hidden;transition:visibility 0s .3s}
+.st.on{pointer-events:auto;visibility:visible;transition-delay:0s}
+.mega{font-family:var(--font);font-stretch:125%;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(40px,9vw,150px);line-height:.95;margin:0}
+.hl{font-family:var(--font);font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(30px,5vw,80px);line-height:1;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.mega .serif,.hl .serif{font-size:1.06em;letter-spacing:0}
+.cap{max-width:38ch;font-size:var(--fs-body);line-height:1.5;margin:var(--s4) 0 0;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+/* enter slowly, leave fast so two headlines never overlap */
+.ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);transition:opacity .25s,transform .25s,filter .25s}
+.st.on .ch{opacity:1;transform:none;filter:none;transition:opacity .7s,transform .9s var(--ease),filter .7s;transition-delay:calc(var(--i)*20ms + .15s)}
+.st .fade{opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.st.on .fade{opacity:1;transform:none;transition:opacity .7s .4s,transform .7s .4s}
+.cta{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap}
+.hero-meta{transition:opacity .3s;position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--s5);display:flex;align-items:center;gap:var(--s4);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.hero-meta .bar{flex:1;max-width:220px;height:1px;background:rgba(255,255,255,.3);position:relative}
+.hero-meta .bar i{position:absolute;inset:0 auto 0 0;width:0;background:#fff}
+.hint{position:absolute;left:50%;bottom:var(--s5);transform:translateX(-50%);font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;transition:opacity .4s;white-space:nowrap}
+.rm-only{display:none}
+@media (max-width:640px){.hero-meta{display:none}}
+
+/* ---------- résidence: 3 cards ---------- */
+.res-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:end;margin-bottom:var(--s7)}
+.res-head .lead{margin:0}
+.res-hero{position:relative;display:block;overflow:hidden;border-radius:var(--radius);color:#fff;text-decoration:none;background:var(--sea-900)}
+.res-hero img{display:block;width:100%;height:auto;aspect-ratio:21/10;object-fit:cover;object-position:50% 40%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.res-hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(9,26,36,.86))}
+.res-hero-txt{position:absolute;z-index:1;left:var(--s7);right:var(--s7);bottom:var(--s6);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6)}
+.res-hero-txt p{margin:var(--s2) 0 0;color:rgba(255,255,255,.88)}
+.res-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s7) var(--s5);margin-top:var(--s5)}
+.res-card{grid-column:span 2;color:inherit;text-decoration:none}
+.res-card.large{grid-column:span 3}
+.res-img{display:block;overflow:hidden;border-radius:var(--radius);background:var(--sand)}
+.res-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.res-card.large .res-img img{aspect-ratio:16/10}
+.res-card h3{margin-top:var(--s4)}
+.res-card p{margin:var(--s2) 0 0;color:var(--muted);max-width:44ch}
+.res-plus{display:inline-block;margin-top:var(--s3);font-size:15px;font-weight:600;color:var(--sea);border-bottom:1px solid currentColor}
+@media (hover:hover){.res-hero:hover img,a.res-card:hover img{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.res-hero img,.res-img img{transition:none}}
+@media (max-width:860px){.res-head{grid-template-columns:1fr;gap:var(--s4)}.res-hero img{aspect-ratio:4/5;object-position:36% 50%}.res-hero::after{inset:35% 0 0;background:linear-gradient(transparent,rgba(9,26,36,.78) 45%,rgba(9,26,36,.94))}.res-hero-txt{left:var(--s5);right:var(--s5);bottom:var(--s5);display:grid;gap:var(--s4);justify-items:start}.res-card,.res-card.large{grid-column:1/-1}.res-card .res-img img{aspect-ratio:16/10}}
+.apts-duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.apts-duo .apt{grid-template-columns:52px minmax(0,1fr) auto;gap:var(--s4)}.apts-duo .apt h3{letter-spacing:.06em}
+.apts-plan{display:block;color:inherit;text-decoration:none}
+.apts-plan .res-img{background:#10313f}
+.apts-plan img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:58% 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.apts-plan span.small{display:block;margin-top:var(--s3)}
+@media (hover:hover){.apts-plan:hover img{transform:scale(1.035)}}
+@media (max-width:1000px){.apts-duo{grid-template-columns:1fr;gap:var(--s6)}.apts-plan{order:-1}}
+
+/* ---------- appartements ---------- */
+.apts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.apt{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.apt-type{font-stretch:125%;font-weight:600;font-size:22px;letter-spacing:.06em;color:var(--sunset-text)}
+.apt h3{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.apt p{margin:var(--s1) 0 0;color:var(--muted);font-size:15px}
+.apt .btn{color:var(--sea)}
+@media (max-width:640px){.apt{grid-template-columns:48px minmax(0,1fr)}.apt .btn{grid-column:2;justify-self:start}}
+
+/* ---------- toit-terrasse en 360° ---------- */
+.soir{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sea-900)}
+.soir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soir::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,20,26,.8))}
+.soir .wrap{position:relative;z-index:1;width:100%;padding-bottom:var(--s8)}
+.soir .lead{color:rgba(255,255,255,.9)}
+.soir::after{pointer-events:none}
+.soir .wrap{pointer-events:none}
+.soir .wrap a{pointer-events:auto}
+.soir .btn{margin-top:var(--s5)}
+.soir-aide{margin:var(--s4) 0 0;font-size:var(--fs-xs);color:rgba(255,255,255,.8);visibility:hidden}
+.soir.pret .soir-aide{visibility:visible}
+.soir .toit360{position:absolute;inset:0;opacity:0;transition:opacity .8s;cursor:grab;touch-action:pan-y}
+.toit360:active{cursor:grabbing}
+.toit360 *{touch-action:pan-y!important}
+.soir.pret .toit360{opacity:1}
+.toit360:focus-within{outline:2px solid #fff;outline-offset:-6px}
+.toit360 .pnlm-load-box,.toit360 .pnlm-about-msg,.toit360 .pnlm-panorama-info,.toit360 .pnlm-controls-container{display:none!important}
+
+/* ---------- visite virtuelle ---------- */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:start}
+.visit-steps{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s4)}
+.visit-steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--s3);color:var(--on-dark-muted)}
+.visit-steps b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(247,244,238,.35);color:var(--on-dark);font-size:14px;font-weight:600}
+.visit .cta{margin-top:var(--s6)}
+.form-card{background:rgba(247,244,238,.06);border:1px solid rgba(247,244,238,.16);border-radius:var(--radius);padding:clamp(24px,3vw,40px)}
+.form-card h3{margin-bottom:var(--s5)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+@media (max-width:900px){.visit{grid-template-columns:1fr;gap:var(--s7)}}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* ---------- situation ---------- */
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--s8);align-items:center}
+.place img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.facts{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s4)}
+.facts li{padding-top:var(--s4);border-top:1px solid var(--line)}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--muted);font-size:15px}
+@media (max-width:860px){.place{grid-template-columns:1fr;gap:var(--s7)}}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s8);align-items:start}
+@media (max-width:860px){.contact{grid-template-columns:1fr;gap:var(--s6)}}
+.direct{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s3)}
+.direct-link{display:flex;align-items:center;gap:var(--s4);min-height:64px;padding:var(--s3) var(--s4);background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);text-decoration:none;transition:border-color var(--t) var(--ease)}
+.direct-link:hover{border-color:var(--sea)}
+.direct-link svg{flex:none;width:28px;height:28px;color:var(--sea)}
+.direct-link span{display:grid;font-size:15px;color:var(--muted)}
+.direct-link b{color:var(--ink);font-weight:600;font-size:16px}
+
+/* ---------- apartments CTA + chantier teaser ---------- */
+.apts-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-top:var(--s6)}
+.ch-teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:center}
+.ch-card{background:rgba(247,244,238,.06);border:1px solid rgba(247,244,238,.16);border-radius:var(--radius);padding:clamp(24px,3vw,40px);display:grid;gap:var(--s5)}
+.ch-top{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.ch-pct{font-stretch:125%;font-weight:600;font-size:clamp(44px,6vw,64px);line-height:1}
+.ch-bar{height:8px;border-radius:4px;background:rgba(247,244,238,.16);overflow:hidden}
+.ch-bar i{display:block;height:100%;width:0;background:var(--sunset);border-radius:4px;transition:width 1.2s var(--ease)}
+.ch-meta{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:0}
+.ch-meta dt{font-size:13px;color:var(--on-dark-muted)}.ch-meta dd{margin:2px 0 0;font-weight:600}
+.ch-card .btn{justify-self:start}
+@media (max-width:860px){.ch-teaser{grid-template-columns:1fr;gap:var(--s6)}}
+
+
+
+@media (prefers-reduced-motion:reduce){
+  .ch,.st .fade{transition:none}
+  #hero{height:100vh}
+  .rm-only{display:flex}
+  .hint,.hero-meta{display:none}
+}
+</style>
+<style>.demo-note{margin:0;padding:7px 16px;background:#0b2a38;color:#fff;font-size:13px;line-height:1.35;text-align:center;border-top:1px solid rgba(255,255,255,.25)}body:not(.dark)>.demo-note{position:fixed;inset:auto 0 0;z-index:45;padding-bottom:max(7px,env(safe-area-inset-bottom))}body:not(.dark){padding-bottom:34px}.wa-fab{margin-bottom:30px}.stick .hero-meta,.hero-meta,.hint{bottom:calc(var(--s5) + 34px)}@media (max-width:560px){.demo-note{font-size:12px}body:not(.dark){padding-bottom:48px}}</style>
+</head>
+<body>
+<a class="skip" href="#residence">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#hero" aria-label="Mer et Soleil, retour en haut">Mer et Soleil <small>Oran</small></a>
+    <nav aria-label="Navigation principale">
+      <ul class="links">
+        <li><a href="#residence">Résidence</a></li>
+        <li><a href="logements.html">Logements</a></li>
+        <li><a href="chantier.html">Chantier</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-wa" href="https://wa.me/213553875398" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+    <a class="btn btn-primary btn-sm nav-cta" href="#visite">Visite virtuelle</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="burgerPath" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu mobile">
+    <ul>
+      <li><a href="#residence">Résidence</a></li>
+      <li><a href="logements.html">Logements</a></li>
+      <li><a href="chantier.html">Chantier</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-primary" href="#visite">Visite virtuelle</a>
+</div>
+
+<main>
+<section id="hero" class="on-image" aria-label="Vol au-dessus de la résidence"><div class="stick">
+<picture><source media="(max-aspect-ratio: 4/5)" srcset="s/p/poster.webp?v=f8db62e5"><img class="poster" src="s/poster.webp?v=f8db62e5" alt="" fetchpriority="high"></picture>
+<canvas id="cv" role="img" aria-label="Vol de drone au-dessus de la résidence Mer et Soleil, jusqu'à l'intérieur d'un appartement face à la mer"></canvas>
+<div class="shade"></div>
+<div class="st on" data-a="-1" data-b=".06"><h1 class="mega"><span class="sp">Mer</span> <span class="serif sp">et</span> <span class="sp">Soleil</span></h1>
+<p class="cap fade">Résidences face à la Méditerranée, sur la corniche d’Oran.</p>
+<div class="cta rm-only"><a class="btn btn-primary" href="#visite">Visite virtuelle</a><a class="btn btn-secondary" href="#appartements">Voir les appartements</a></div></div>
+<div class="st" data-a=".07" data-b=".165"><h2 class="hl"><span class="sp">Entre ciel</span> <span class="serif sp">et mer.</span></h2><p class="cap fade">Des tours blanches, entre la ville, le parc et la mer.</p></div>
+<div class="st" data-a=".185" data-b=".28"><h2 class="hl"><span class="sp">Un jardin</span> <span class="serif sp">suspendu.</span></h2><p class="cap fade">Palmiers et oliviers, au pied des tours.</p></div>
+<div class="st" data-a=".3" data-b=".4"><h2 class="hl"><span class="sp">Une loggia</span> <span class="serif sp">sur l’horizon.</span></h2><p class="cap fade">Des balcons courbes, ouverts sur la mer.</p></div>
+<div class="st" data-a=".47" data-b=".56"><h2 class="hl"><span class="sp">Entrez,</span> <span class="serif sp">chez vous.</span></h2><p class="cap fade">Bois, lumière dorée et grandes baies vitrées.</p></div>
+<div class="st" data-a=".6" data-b=".8"><h2 class="hl"><span class="sp">Le calme,</span> <span class="serif sp">en bois et lumière.</span></h2><p class="cap fade">Des chambres tournées vers le parc et la mer.</p></div>
+<div class="st" data-a=".905" data-b="2"><h2 class="hl"><span class="sp">La mer</span> <span class="serif sp">à votre fenêtre.</span></h2>
+<div class="cta fade"><a class="btn btn-primary" href="#visite">Visite virtuelle</a><a class="btn btn-secondary" href="#appartements">Voir les appartements</a></div></div>
+<div class="hero-meta" aria-hidden="true"><span id="tm">Résidence</span><span class="bar"><i id="pb"></i></span></div>
+<div class="hint" id="hint" aria-hidden="true">Faites défiler</div>
+</div></section>
+
+<section id="residence" class="section">
+  <div class="wrap">
+    <div class="res-head reveal">
+      <h2 class="title">La résidence</h2>
+      <p class="lead">Cinq tours blanches face au parc et à la mer, avec une piscine sur le toit de chacune.</p>
+    </div>
+    <a class="res-hero reveal" href="logements.html"><img src="img/residence-etages.webp" srcset="img/residence-etages-1344.webp 1344w, img/residence-etages.webp 2688w" sizes="(max-width:860px) 200vw, 1100px" alt="Les cinq tours de la résidence éclairées à l’heure bleue" loading="lazy" decoding="async" width="2688" height="1512">
+      <div class="res-hero-txt"><div><h3 class="title title-sm">Cinq tours, dix-huit étages</h3><p>Parcourez chaque étage et son plan.</p></div><span class="btn btn-primary">Choisir mon étage</span></div></a>
+    <div class="res-grid">
+      <a class="res-card large reveal" href="logements.html#tour-B-toit"><span class="res-img"><img src="img/toit-piscine.webp" srcset="img/toit-piscine-800.webp 800w, img/toit-piscine.webp 1600w" sizes="(max-width:860px) 92vw, 540px" alt="Piscine éclairée, transats et salon de feu sur le toit, le soir" loading="lazy" decoding="async" width="1600" height="1000"></span>
+        <h3 class="title title-sm">Le toit-terrasse</h3><p>Piscine, jacuzzi, bar et jardin fleuri au-dessus du dix-huitième étage.</p><span class="res-plus">Découvrir le toit</span></a>
+      <article class="res-card large reveal"><span class="res-img"><img src="img/residence-loggia-large-1600.webp" srcset="img/residence-loggia-large-800.webp 800w, img/residence-loggia-large-1600.webp 1600w" sizes="(max-width:860px) 92vw, 540px" alt="Loggia avec fauteuils, ouverte sur un salon éclairé à la tombée de la nuit" loading="lazy" decoding="async" width="1600" height="1000"></span>
+        <h3 class="title title-sm">Les loggias</h3><p>Chaque appartement a son espace extérieur, dans le prolongement du salon.</p></article>
+      <article class="res-card reveal"><span class="res-img"><img src="img/residence-salon-1200.webp" srcset="img/residence-salon-640.webp 640w, img/residence-salon-1200.webp 1200w" sizes="(max-width:860px) 92vw, 360px" alt="Salon en bois sombre avec fauteuils en cuir et lustre" loading="lazy" decoding="async" width="1200" height="900"></span>
+        <h3 class="title title-sm">Le salon</h3><p>Bois sombre, cuir et lumière douce.</p></article>
+      <article class="res-card reveal"><span class="res-img"><img src="img/residence-cuisine-1200.webp" srcset="img/residence-cuisine-640.webp 640w, img/residence-cuisine-1200.webp 1200w" sizes="(max-width:860px) 92vw, 360px" alt="Cuisine avec îlot en marbre noir et baie vitrée sur la mer" loading="lazy" decoding="async" width="1200" height="900"></span>
+        <h3 class="title title-sm">La cuisine</h3><p>Îlot en marbre noir et noyer, face à la mer.</p></article>
+      <article class="res-card reveal"><span class="res-img"><img src="img/residence-chambre-1200.webp" srcset="img/residence-chambre-640.webp 640w, img/residence-chambre-1200.webp 1200w" sizes="(max-width:860px) 92vw, 360px" alt="Chambre aux murs sombres, éclairée par des lampes de chevet" loading="lazy" decoding="async" width="1200" height="900"></span>
+        <h3 class="title title-sm">La chambre</h3><p>Une ambiance calme, comme à l’hôtel.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="appartements" class="section section--sand">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="title">Les appartements</h2>
+      <p class="lead">Du studio au F5, chaque plan s’ouvre sur la mer. Surfaces et prix sur demande.</p>
+    </div>
+    <div class="apts-duo">
+    <ul class="apts reveal">
+      <li class="apt"><span class="apt-type" aria-hidden="true">F1</span>
+        <div><h3 class="title title-sm">Studio</h3><p>Pièce de vie, coin nuit, salle d’eau</p></div>
+        <a class="btn btn-secondary btn-sm" href="#visite" data-bien="F1">Visite 360°</a></li>
+      <li class="apt"><span class="apt-type" aria-hidden="true">F3</span>
+        <div><h3 class="title title-sm">Appartement F3</h3><p>2 chambres · loggia · vue mer</p></div>
+        <a class="btn btn-secondary btn-sm" href="#visite" data-bien="F3">Visite 360°</a></li>
+      <li class="apt"><span class="apt-type" aria-hidden="true">F4</span>
+        <div><h3 class="title title-sm">Appartement F4</h3><p>3 chambres · grand séjour · loggia</p></div>
+        <a class="btn btn-secondary btn-sm" href="#visite" data-bien="F4">Visite 360°</a></li>
+      <li class="apt"><span class="apt-type" aria-hidden="true">F5</span>
+        <div><h3 class="title title-sm">Appartement F5</h3><p>4 chambres · étages élevés · vue panoramique</p></div>
+        <a class="btn btn-secondary btn-sm" href="#contact" data-apt="Appartement F5">Se renseigner</a></li>
+    </ul>
+    <a class="apts-plan reveal" href="logements.html#tour-A-7"><span class="res-img"><img src="img/plans/F4-F3-F2-F3-soir-1344.webp" alt="Plan d’étage en relief : quatre appartements meublés autour des ascenseurs" loading="lazy" decoding="async" width="1344" height="756"></span>
+      <span class="small">Un étage type, quatre appartements. Ouvrez le plan pour les visiter.</span></a>
+    </div>
+    <div class="apts-cta reveal">
+      <a class="btn btn-primary" href="logements.html">Choisir mon appartement</a>
+      <span class="small">5 tours, 360 logements : choisissez la tour, l’étage et le plan.</span>
+    </div>
+  </div>
+</section>
+
+<section class="soir on-image" id="toit" aria-labelledby="soirTitle">
+  <img src="img/toit-360-apercu.webp" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+  <div class="toit360" id="toit360" role="application" aria-roledescription="vue panoramique 360°" aria-label="Le toit-terrasse au crépuscule : piscine, bains de soleil, salon de feu et cabane. Glissez, ou utilisez les flèches du clavier, pour regarder autour de vous"></div>
+  <div class="wrap reveal">
+    <h2 class="title" id="soirTitle">Le toit-terrasse, <span class="serif">à 360°.</span></h2>
+    <p class="lead">Piscine, jardin fleuri et salon de feu, face à la mer.</p>
+    <a class="btn btn-primary" href="logements.html#tour-B-toit">Explorer le toit</a>
+    <p class="soir-aide">Glissez pour regarder autour de vous.</p>
+  </div>
+</section>
+
+<section id="visite" class="section dark">
+  <div class="wrap visit">
+    <div class="reveal">
+      <h2 class="title">Visite virtuelle</h2>
+      <p class="lead">Visitez nos appartements témoins en 360°, pièce par pièce.</p>
+    </div>
+    <div class="form-card reveal">
+      <h3 class="title title-sm">Choisissez un appartement</h3>
+      <div style="display:grid;gap:var(--s3);margin-top:var(--s5)">
+        <a class="btn btn-primary" href="visite.html?bien=F4">Appartement F4</a>
+        <a class="btn btn-primary" href="visite.html?bien=F3">Appartement F3</a>
+        <a class="btn btn-primary" href="visite.html?bien=F1">Studio F1</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="situation" class="section">
+  <div class="wrap place">
+    <div class="reveal">
+      <h2 class="title">Oran, côté mer</h2>
+      <p class="lead">À Akid Lotfi, sur le plateau qui domine la Méditerranée.</p>
+      <ul class="facts">
+        <li><b>La corniche</b><span>Promenade et parc au pied de la résidence.</span></li>
+        <li><b>La ville</b><span>Boulevards, écoles et commerces à proximité.</span></li>
+        <li><b>Le calme</b><span>Un front de mer à l’écart du trafic.</span></li>
+      </ul>
+    </div>
+    <img class="reveal" src="img/residence-soir.webp" alt="Vue aérienne de la résidence et du parc au bord de la mer, à l’heure bleue" loading="lazy" decoding="async" width="1280" height="720">
+  </div>
+</section>
+
+<section id="chantier" class="section dark" aria-labelledby="chTitle">
+  <div class="wrap ch-teaser">
+    <div class="reveal">
+      <h2 class="title" id="chTitle">Suivi de chantier</h2>
+      <p class="lead">Les travaux avancent tour par tour. Suivez chaque étape, mois après mois.</p>
+    </div>
+    <div class="ch-card reveal">
+      <div class="ch-top"><span class="ch-pct" id="chPct">—</span><span class="small">d’avancement global</span></div>
+      <div class="ch-bar" role="progressbar" aria-label="Avancement global du chantier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="chBar"><i></i></div>
+      <dl class="ch-meta"><div><dt>Dernière mise à jour</dt><dd id="chDate">—</dd></div><div><dt>Livraison prévue</dt><dd id="chDel">—</dd></div></dl>
+      <a class="btn btn-secondary" href="chantier.html">Suivre le chantier</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section--sand">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2 class="title">Visiter la résidence</h2>
+      <p class="lead">Laissez vos coordonnées : votre demande s’ouvre dans WhatsApp, prête à envoyer.</p>
+      <ul class="direct">
+        <li><a class="direct-link" id="waDirect" href="https://wa.me/213553875398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span><b>WhatsApp</b>+213 553 87 53 98</span></a></li>
+        <li><a class="direct-link" href="tel:+213553875398"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Téléphone</b>+213 553 87 53 98</span></a></li>
+      </ul>
+    </div>
+    <form class="form reveal" id="f" novalidate aria-label="Demande de visite sur place">
+      <div class="two">
+        <div class="field"><label for="fn">Nom</label><input class="input" id="fn" autocomplete="name" required aria-describedby="fnErr"><span class="err" id="fnErr"></span></div>
+        <div class="field"><label for="ft">Téléphone</label><input class="input" id="ft" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="ftErr"><span class="err" id="ftErr"></span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fa">Appartement</label>
+          <select class="input" id="fa"><option>Studio F1</option><option>Appartement F2</option><option>Appartement F3</option><option selected>Appartement F4</option><option>Appartement F5</option></select></div>
+        <div class="field"><label for="fd">Date souhaitée <span class="small">(facultatif)</span></label><input class="input" id="fd" type="date"></div>
+      </div>
+      <div class="field"><label for="fRef">Référence du logement <span class="small">(facultatif)</span></label><input class="input" id="fRef" placeholder="ex. B-12-03" autocomplete="off" spellcheck="false" aria-describedby="fRefErr"><span class="err" id="fRefErr"></span></div>
+      <div><button class="btn btn-primary" type="submit">Envoyer ma demande</button></div>
+      <p class="status" id="ok" role="status" aria-live="polite"></p>
+      <p class="small" style="margin:0">Vos coordonnées servent uniquement à organiser votre visite.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="logo" href="#hero">Mer et Soleil <small>Oran</small></a>
+        <p>Résidence en bord de mer · Akid Lotfi, Oran</p>
+      </div>
+      <nav aria-label="Pied de page"><ul>
+        <li><a href="#residence">Résidence</a></li>
+        <li><a href="logements.html">Logements</a></li>
+        <li><a href="chantier.html">Chantier</a></li>
+        <li><a href="#visite">Visite virtuelle</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <div class="foot-contact">
+        <a href="https://wa.me/213553875398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp</a>
+        <a href="tel:+213553875398">+213 553 87 53 98</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Mer et Soleil, Oran · Images de synthèse et plans non contractuels.</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/213553875398?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20r%C3%A9sidence%20Mer%20et%20Soleil." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+
+<script src="vendor/lenis-1.1.13/lenis.min.js"></script>
+<script src="assets/js/access.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// split letters (hero headlines)
+$$('.sp').forEach(el=>{let i=0;const t=el.textContent;el.textContent='';
+  t.split(/(\s+)/).forEach(w=>{if(/^\s+$/.test(w)){el.append(' ');return}const ws=document.createElement('span');ws.style.whiteSpace='nowrap';ws.style.display='inline-block';
+  [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;ws.append(s)});el.append(ws)})});
+
+// ===== vol de drone =====
+// La page s'ouvre sur poster.webp, sans attendre le vol. Puis, en arrière-plan :
+//   s/a/ : aperçu léger de tout le vol (960x540, 1 image sur 3, 12 par planche 4x3), affiché tant que la HD n'est pas là
+//   s/   : images HD 1280x720, 8 par planche 4x2, chargées d'abord autour du visiteur, puis tout le reste dès qu'il défile
+// s/p/ contient la même chose recadrée au centre pour les écrans verticaux.
+// Fichiers et ligne VOL générés par outils/vol.py.
+const VOL={n:531,v:'f8db62e5'};
+const N=VOL.n,cv=$('#cv'),ctx=cv.getContext('2d');
+const HD={per:8,cols:4,step:1,dir:'',fw:[1280,576],fh:720},AP={per:12,cols:4,step:3,dir:'a/',fw:[960,432],fh:540};
+const LITE=!!(navigator.connection&&navigator.connection.saveData);
+const pickSet=()=>innerWidth/innerHeight<=.8?1:0;
+let set=pickSet(),pos=0,cur='',moved=false,away=false,busy=0,decoding=0,ac=null;
+let vel=0,lat=300,seen=0;  // vitesse (planches HD par ms) et durée d'un téléchargement : sert à viser où le visiteur sera
+const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const im=new Image(),u=URL.createObjectURL(b);im.onload=()=>{URL.revokeObjectURL(u);r(im)};im.onerror=x;im.src=u});
+const drop=s=>{if(s.img&&s.img.close)s.img.close();s.img=null};
+// one entry per sheet: blob = downloaded, img = decoded and ready to draw
+function reset(){if(ac)ac.abort();ac=new AbortController();busy=0;decoding=0;cur='';
+  [HD,AP].forEach(L=>{(L.s||[]).forEach(drop);L.s=Array.from({length:Math.ceil(Math.ceil(N/L.step)/L.per)},()=>({state:0,tries:0,blob:null,img:null,dec:false}))})}
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cur='';
+  const s=pickSet();if(s!==set){set=s;reset()}draw(pos);pump()}
+function paint(L,f){const img=L.s[Math.floor(f/L.per)].img;if(!img)return false;
+  const key=L.dir+f;if(key===cur)return true;cur=key;
+  const j=f%L.per,fw=L.fw[set],fh=L.fh,W=cv.width,H=cv.height,s=Math.max(W/fw,H/fh),w=fw*s,h=fh*s;
+  ctx.drawImage(img,(j%L.cols)*fw,Math.floor(j/L.cols)*fh,fw,fh,(W-w)/2,(H-h)/2,w,h);return true}
+function draw(i){if(RM||paint(HD,i))return;
+  if(i===0){if(cur){ctx.clearRect(0,0,cv.width,cv.height);cur=''}return}  // the poster shows through
+  paint(AP,Math.min(Math.round(i/AP.step),Math.ceil(N/AP.step)-1))}      // otherwise keep the last picture
+function next(){  // most useful sheet still to download
+  const k=Math.floor(pos/HD.per),free=(L,j)=>L.s[j]&&L.s[j].state===0,a=Math.floor(pos/AP.step/AP.per);
+  if(free(AP,a))return[AP,a];
+  const lead=Math.min(24,Math.round(Math.abs(vel)*lat)),dir=vel<0?-1:1;
+  if(lead<2&&free(HD,k))return[HD,k];
+  let ap=AP.s.findIndex((s,j)=>j>a&&s.state===0);if(ap<0)ap=AP.s.findIndex(s=>s.state===0);if(ap>=0)return[AP,ap];
+  if(lead>1)for(let d=lead;d<lead+6;d++)if(free(HD,k+dir*d))return[HD,k+dir*d];
+  if(free(HD,k))return[HD,k];
+  const ahead=LITE?2:moved?HD.s.length:8;
+  for(let d=1;d<=ahead;d++){if(free(HD,k+d))return[HD,k+d];if(d%3===0&&free(HD,k-d/3))return[HD,k-d/3]}
+  if(moved&&!LITE){const j=HD.s.findIndex(s=>s.state===0);if(j>=0)return[HD,j]}
+  return null}
+function pump(){if(RM)return;
+  while(busy<6&&!away){const t=next();if(!t)break;fetchSheet(t[0],t[1])}
+  const k=Math.floor(pos/HD.per);
+  HD.s.forEach((s,j)=>{if(s.img&&(j<k-3||j>k+4))drop(s)});  // keep only a few decoded sheets in memory
+  const a=Math.floor(pos/AP.step/AP.per);AP.s.forEach((s,j)=>{if(s.img&&Math.abs(j-a)>2)drop(s)});
+  for(const s of [HD.s[k],AP.s[a],HD.s[k+1],AP.s[a+1],...[-1,2,3,4].map(d=>HD.s[k+d]),AP.s[a-1]]){if(decoding>=3)break;if(s&&s.blob&&!s.img&&!s.dec)decodeSheet(s)}}
+function fetchSheet(L,j){const s=L.s[j],sig=ac.signal;s.state=1;busy++;const t0=performance.now();
+  fetch(`s/${set?'p/':''}${L.dir}${String(j+1).padStart(3,'0')}.webp?v=${VOL.v}`,{signal:sig}).then(r=>{if(!r.ok)throw 0;return r.blob()})
+  .then(b=>{if(sig.aborted)return;s.blob=b;s.state=2;busy--;if(L===HD)lat=lat*.7+(performance.now()-t0)*.3;pump()})
+  .catch(()=>{if(sig.aborted)return;busy--;s.state=3;if(++s.tries<4)setTimeout(()=>{if(!sig.aborted){s.state=0;pump()}},1500*s.tries);pump()})}
+function decodeSheet(s){const sig=ac.signal;s.dec=true;decoding++;
+  decode(s.blob).then(img=>{if(sig.aborted){if(img.close)img.close();return}s.img=img;s.dec=false;decoding--;draw(pos);pump()})
+  .catch(()=>{if(!sig.aborted){decoding--;pump()}})}  // unreadable sheet: s.dec stays true, never retried
+function flight(i,hidden){const now=performance.now(),dt=now-seen;seen=now;if(dt>0&&dt<200)vel=vel*.92+(i-pos)/HD.per/dt*.08;
+  if(!hidden&&moved&&busy<6&&HD.s[Math.floor(i/HD.per)].state===0)pump();
+  if(i!==pos||hidden!==away){const k=Math.floor(pos/HD.per);if(i!==pos)moved=true;pos=i;const go=hidden!==away||Math.floor(i/HD.per)!==k;away=hidden;if(go||i<HD.per)pump()}
+  if(!hidden)draw(i)}
+addEventListener('resize',size);
+reset();size();
+
+// smooth scroll
+let lenis=null;try{if(window.Lenis&&!RM){lenis=new Lenis({lerp:.08,smoothWheel:true})}}catch(e){}
+function goTo(t){if(!t)return;if(lenis)lenis.scrollTo(t,{offset:t.id==='hero'?0:-72,duration:1.4});else t.scrollIntoView({behavior:RM?'auto':'smooth'})}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(!t)return;e.preventDefault();closeMenu();
+  if(a.dataset.apt)$('#fa').value=a.dataset.apt;
+  if(a.dataset.bien)$('#rBien').value=a.dataset.bien;
+  goTo(t);history.replaceState(null,'',id)}));
+
+// mobile menu
+const nav=$('#nav'),menu=$('#menu'),burger=$('#burger');
+function openMenu(){menu.hidden=false;burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','Fermer le menu');$('#burgerPath').setAttribute('d','M6 6l12 12M18 6L6 18');nav.classList.add('solid');lenis&&lenis.stop();menu.querySelector('a').focus()}
+function closeMenu(){if(menu.hidden)return;menu.hidden=true;burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');$('#burgerPath').setAttribute('d','M4 7h16M4 12h16M4 17h16');lenis&&lenis.start()}
+burger.addEventListener('click',()=>menu.hidden?openMenu():(closeMenu(),burger.focus()));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){closeMenu();burger.focus()}});
+addEventListener('resize',()=>{if(innerWidth>900)closeMenu()});
+
+// reveal on scroll
+if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.reveal').forEach(el=>io.observe(el))}
+else $$('.reveal').forEach(el=>el.classList.add('in'));
+
+// forms
+const PHONE=v=>/^\+?\d{9,13}$/.test(v.replace(/[\s.\-()]/g,''));
+const EMAIL=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function check(input,errEl,okFn,msg){const good=okFn(input.value.trim());errEl.textContent=good?'':msg;good?input.removeAttribute('aria-invalid'):input.setAttribute('aria-invalid','true');return good}
+function clearOnInput(form){form.querySelectorAll('.input').forEach(i=>i.addEventListener('input',()=>{if(i.getAttribute('aria-invalid')){i.removeAttribute('aria-invalid');const e=document.getElementById(i.id+'Err');if(e)e.textContent=''}}))}
+
+const f=$('#f');clearOnInput(f);
+f.addEventListener('submit',e=>{e.preventDefault();const st=$('#ok');st.className='status';st.textContent='';
+  const a=check($('#fn'),$('#fnErr'),v=>v.length>1,'Indiquez votre nom.');
+  const b=check($('#ft'),$('#ftErr'),PHONE,'Numéro invalide (ex. 0550 12 34 56).');
+  if(!(a&&b)){f.querySelector('[aria-invalid="true"]').focus();return}
+  const n=$('#fn').value.trim(),ref=$('#fRef').value.trim().toUpperCase(),sujet=$('#fa').value,btn=f.querySelector('button[type=submit]');
+  btn.disabled=true;btn.setAttribute('aria-busy','true');
+  MES.contact({nom:n,tel:$('#ft').value.trim(),sujet,ref,date:$('#fd').value}).then(r=>{
+    btn.disabled=false;btn.removeAttribute('aria-busy');
+    if(r.ok){const wa=MES.agencyWa(`Bonjour, je suis ${n}. Je souhaite visiter la résidence Mer et Soleil (${ref?'logement '+ref:sujet}).`);
+      st.classList.add('ok');st.innerHTML='';st.append(`Merci ${n}. Envoyez le message ouvert dans WhatsApp pour confirmer votre demande. Rien ne s’est ouvert ? `);
+      const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir WhatsApp';st.append(a);f.reset();return}
+    st.classList.add('ko');
+    if(r.errors){const map={nom:'fn',tel:'ft',ref:'fRef'};Object.keys(r.errors).forEach(k=>{const i=map[k]&&document.getElementById(map[k]);if(i){i.setAttribute('aria-invalid','true');document.getElementById(i.id+'Err').textContent=r.errors[k]}});st.textContent='Vérifiez les champs indiqués.';const i=f.querySelector('[aria-invalid="true"]');if(i)i.focus()}
+    else st.textContent=r.reason==='rate'?'Trop de demandes depuis cette connexion. Réessayez plus tard ou écrivez-nous sur WhatsApp.':'Envoi impossible pour le moment. Écrivez-nous sur WhatsApp ou réessayez.'})});
+
+// prefill from logements.html (?lot=B-12-03)
+{const lot=new URLSearchParams(location.search).get('lot');if(lot&&/^[A-E]-\d{2}-\d{2}$/.test(lot)){$('#fRef').value=lot;
+  MESApp.Data.lots().then(d=>{const l=d.lots.find(x=>x.id===lot);if(l){const o=[...$('#fa').options].find(o=>o.text.endsWith(l.type));if(o)$('#fa').value=o.value}}).catch(()=>{});
+  setTimeout(()=>{goTo($('#contact'));$('#fn').focus({preventScroll:true})},500)}}
+
+// toit-terrasse 360° : visionneuse et panorama chargés à l'approche de la section ; la molette et le balayage vertical font défiler la page
+{const sec=$('#toit'),box=$('#toit360');let v=null,touche=false,visible=false;
+ const tourner=()=>{if(!v)return;if(visible&&!touche&&!RM)v.startAutoRotate(-2);else v.stopAutoRotate()};
+ const charger=()=>{const l=document.createElement('link'),s=document.createElement('script');l.rel='stylesheet';l.href='vendor/pannellum-2.5.6/pannellum.css';
+  s.src='vendor/pannellum-2.5.6/pannellum.js';s.onerror=()=>{box.hidden=true};
+  s.onload=()=>{const large=box.clientWidth>box.clientHeight;
+   v=pannellum.viewer(box,{type:'equirectangular',panorama:'img/toit-360-v2.jpg',autoLoad:true,yaw:-30,pitch:-4,hfov:large?100:62,minPitch:-40,maxPitch:40,compass:false,showControls:false,mouseZoom:false,doubleClickZoom:false,keyboardZoom:false,draggable:false});
+   v.on('load',()=>{sec.classList.add('pret');tourner()});v.on('error',()=>{box.hidden=true})};
+  document.head.append(l,s)};
+ let g=null;
+ box.addEventListener('pointerdown',e=>{if(!v||e.button)return;touche=true;v.stopAutoRotate();g=[e.pointerId,e.clientX,e.clientY,v.getYaw(),v.getPitch()];try{box.setPointerCapture(e.pointerId)}catch(_){}});
+ box.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g[0])return;const k=v.getHfov()/box.clientWidth;v.setYaw(g[3]-(e.clientX-g[1])*k,false);if(e.pointerType==='mouse')v.setPitch(g[4]+(e.clientY-g[2])*k,false)});
+ ['pointerup','pointercancel'].forEach(n=>box.addEventListener(n,()=>{g=null}));
+ box.addEventListener('keydown',e=>{if(v&&e.key.startsWith('Arrow')){touche=true;v.stopAutoRotate()}});
+ if('IntersectionObserver' in window){
+  const pres=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){pres.disconnect();charger()}},{rootMargin:'700px 0px'});pres.observe(sec);
+  new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(!visible)touche=false;tourner()}).observe(sec)}}
+
+// construction teaser
+MESApp.Data.chantier().then(c=>{$('#chPct').textContent=c.global+'\u00a0%';$('#chBar').setAttribute('aria-valuenow',c.global);$('#chBar i').style.width=c.global+'%';
+  $('#chDate').textContent=MESApp.fmt.date(c.updatedAt);$('#chDel').textContent=c.deliveryLabel}).catch(()=>{$('.ch-card').hidden=true});
+
+// scroll loop
+const prog2=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const hero=$('#hero'),sts=$$('.st'),tm=$('#tm'),pb=$('#pb'),hint=$('#hint');
+const places=[[.178,'Résidence'],[.29,'Jardin'],[.47,'Loggia'],[.72,'Salon'],[.9,'Chambre'],[2,'Vue mer']];
+function frame(t){if(lenis)lenis.raf(t);
+ const hb=hero.getBoundingClientRect().bottom;
+ const p=RM?0:prog2(hero);
+ flight(Math.round(p*(N-1)),hb<=0);
+ if(hb>0){
+  sts.forEach((s,i)=>s.classList.toggle('on',RM?i===0:p>=+s.dataset.a&&p<+s.dataset.b));
+  pb.parentNode.parentNode.style.opacity=hb<innerHeight*.35?0:1;pb.style.width=(p*100)+'%';const pl=places.find(x=>p<x[0])[1];if(tm.textContent!==pl)tm.textContent=pl;hint.style.opacity=p>.01?0:.85}
+ nav.classList.toggle('solid',hb<=100||!menu.hidden);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<p class="demo-note" role="note"><b>Version de démonstration.</b> Prix, disponibilités et avancement du chantier sont des exemples.</p>
+</body>
+</html>

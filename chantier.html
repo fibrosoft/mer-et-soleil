@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suivi de chantier — Mer et Soleil</title>
+<meta name="description" content="Avancement des travaux de la résidence Mer et Soleil, Oran : étapes, avancement par tour et journal du chantier.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ---------- overview ---------- */
+.over{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s8);align-items:center}
+.ring{position:relative;width:220px;height:220px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:rgba(247,244,238,.16)}
+.ring .fg{stroke:var(--sunset);stroke-linecap:round;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .val b{font-stretch:125%;font-weight:600;font-size:52px;line-height:1}
+.ring .val span{font-size:14px;color:var(--on-dark-muted);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);margin:0}
+.kpis div{border-top:1px solid rgba(247,244,238,.18);padding-top:var(--s3)}
+.kpis dt{font-size:13px;color:var(--on-dark-muted)}
+.kpis dd{margin:4px 0 0;font-size:20px;font-weight:600}
+@media (max-width:760px){.over{grid-template-columns:1fr;justify-items:start}.kpis{grid-template-columns:1fr 1fr}.ring{width:180px;height:180px}}
+
+/* ---------- towers ---------- */
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.bars li{display:grid;grid-template-columns:72px minmax(0,1fr) 56px;gap:var(--s4);align-items:center}
+.bars .lbl{font-stretch:125%;font-weight:600;letter-spacing:.06em}
+.bars .track{height:12px;border-radius:6px;background:#E7DECD;overflow:hidden}
+.bars .track i{display:block;height:100%;width:0;border-radius:6px;background:var(--sea);transition:width 1.2s var(--ease)}
+.bars .pct{text-align:right;font-weight:600}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);padding:0 0 var(--s6)}
+.tl li:last-child{padding-bottom:0}
+.ico{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--stone);border:2px solid var(--line);color:var(--muted)}
+.ico svg{width:20px;height:20px}
+.done .ico{background:var(--sea);border-color:var(--sea);color:#fff}
+.now .ico{background:var(--sunset);border-color:var(--sunset);color:var(--sea-900);box-shadow:0 0 0 6px rgba(227,164,107,.25)}
+.tl .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4) var(--s5)}
+.now .card{border-color:var(--sunset);box-shadow:var(--shadow)}
+.tl h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0;font-size:17px;font-weight:600}
+.tl .dates{font-size:14px;color:var(--muted);margin:4px 0 var(--s2)}
+.tl p{margin:0;color:var(--ink);font-size:15px;max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;letter-spacing:.04em}
+.pill.done{background:#DDF0E6;color:#17573B}.pill.now{background:#FBEBD8;color:#7A3F12}.pill.next{background:#E7E9EB;color:#46515A}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s8);align-items:start}
+@media (max-width:900px){.two-col{grid-template-columns:1fr;gap:var(--s7)}}
+
+/* ---------- journal ---------- */
+.journal{list-style:none;margin:0;padding:0;display:grid;gap:var(--s6)}
+.upd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s6);background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s5)}
+.upd.seul{grid-template-columns:minmax(0,1fr)}.upd.seul p{max-width:80ch}
+.upd time{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sunset-text)}
+.upd h3{font-size:19px;font-weight:600;margin:var(--s2) 0}
+.upd p{margin:0;color:var(--muted);max-width:52ch}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.gal button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:var(--sand);aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--t-slow) var(--ease)}
+.gal button:hover img{transform:scale(1.04)}
+.gal .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,39,51,.55);color:#fff;font-weight:600;font-size:18px}
+.ph{aspect-ratio:4/3;border-radius:4px;display:grid;place-content:center;gap:6px;text-align:center;color:var(--muted);font-size:13px;
+  background:repeating-linear-gradient(135deg,#F3EEE4 0 10px,#EDE6D8 10px 20px);border:1px dashed #D8CDB8}
+.ph svg{width:26px;height:26px;margin:0 auto;opacity:.6}
+@media (max-width:760px){.upd{grid-template-columns:1fr;gap:var(--s4)}}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(8,20,26,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4)}
+.lb-top p{margin:0;font-size:15px}
+.lb-stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;padding:0 64px}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;border-radius:4px;transition:transform var(--t) var(--ease),opacity var(--t)}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,39,51,.7);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb-btn svg{width:22px;height:22px}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{left:var(--s3)}.lb-next{right:var(--s3)}
+.lb-cap{padding:var(--s3) var(--s4) max(var(--s4),env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--on-dark-muted)}
+.lb :focus-visible{outline-color:#fff}
+@media (max-width:640px){.lb-stage{padding:0}.lb-prev,.lb-next{top:auto;bottom:-56px}.lb-prev{left:25%}.lb-next{right:25%}.lb-cap{padding-top:64px}}
+
+/* ---------- subscribe ---------- */
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s8);align-items:start}
+.radios{display:flex;gap:var(--s2);flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1px solid rgba(247,244,238,.35);border-radius:var(--radius);cursor:pointer}
+.radios input{width:18px;height:18px;accent-color:var(--sunset)}
+.radios label:has(input:checked){background:rgba(247,244,238,.12);border-color:var(--sunset-light)}
+.radios input:focus-visible{outline:2px solid var(--sunset-light);outline-offset:2px}
+@media (max-width:860px){.sub{grid-template-columns:1fr;gap:var(--s6)}}
+.loading{padding:var(--s8) 0;text-align:center;color:var(--muted)}
+</style>
+<style>.demo-note{margin:0;padding:7px 16px;background:#0b2a38;color:#fff;font-size:13px;line-height:1.35;text-align:center;border-top:1px solid rgba(255,255,255,.25)}body:not(.dark)>.demo-note{position:fixed;inset:auto 0 0;z-index:45;padding-bottom:max(7px,env(safe-area-inset-bottom))}body:not(.dark){padding-bottom:34px}.wa-fab{margin-bottom:30px}.stick .hero-meta,.hero-meta,.hint{bottom:calc(var(--s5) + 34px)}@media (max-width:560px){.demo-note{font-size:12px}body:not(.dark){padding-bottom:48px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav solid page-nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Mer et Soleil <small>Oran</small></a>
+    <nav aria-label="Navigation principale">
+      <ul class="links">
+        <li><a href="index.html#residence">Résidence</a></li>
+        <li><a href="logements.html">Logements</a></li>
+        <li><a href="chantier.html" aria-current="page">Chantier</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-wa" href="https://wa.me/213553875398" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+    <a class="btn btn-primary btn-sm nav-cta" href="index.html#visite">Visite virtuelle</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="burgerPath" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="page-menu" id="menu" hidden>
+  <nav aria-label="Menu mobile"><ul>
+    <li><a href="index.html#residence">Résidence</a></li><li><a href="logements.html">Logements</a></li>
+    <li><a href="chantier.html" aria-current="page">Chantier</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
+  <a class="btn btn-primary" href="index.html#visite">Visite virtuelle</a>
+</div>
+
+<main class="page-main" id="main" tabindex="-1">
+  <section class="section dark" aria-labelledby="pTitle" style="padding-top:var(--s8)">
+    <div class="wrap">
+      <h1 class="title" id="pTitle" style="font-size:clamp(28px,4vw,48px)">Suivi de chantier</h1>
+      <p class="lead">L’avancement des travaux de la résidence, tour par tour.</p>
+      <p class="info-note" style="margin:var(--s3) 0 var(--s7)">Informations mises à jour chaque mois par le responsable de chantier.</p>
+      <div class="over">
+        <div class="ring" role="img" id="ring" aria-label="Avancement global">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+          <div class="val" aria-hidden="true"><b id="gPct">—</b><span>avancement global</span></div>
+        </div>
+        <dl class="kpis">
+          <div><dt>Dernière mise à jour</dt><dd id="kUpd">—</dd></div>
+          <div><dt>Livraison prévue</dt><dd id="kDel">—</dd></div>
+          <div><dt>Étape en cours</dt><dd id="kNow">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tTitle">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="title" id="tTitle">Avancement par tour</h2>
+        <p class="lead" style="margin-bottom:var(--s6)">Gros œuvre et façades, en pourcentage de l’ouvrage.</p>
+        <ul class="bars" id="bars"></ul>
+      </div>
+      <div>
+        <h2 class="title" id="phTitle">Les étapes</h2>
+        <p class="lead" style="margin-bottom:var(--s6)">De l’étude du terrain à la remise des clés.</p>
+        <ol class="tl" id="tl" aria-labelledby="phTitle"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="jTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="title" id="jTitle">Journal du chantier</h2>
+        <p class="lead">Chaque mois, les nouvelles du chantier.</p>
+      </div>
+      <ol class="journal" id="journal"><li class="loading">Chargement…</li></ol>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="sTitle">
+    <div class="wrap sub">
+      <div>
+        <h2 class="title" id="sTitle">Recevoir les mises à jour</h2>
+        <p class="lead">Un message par mois, avec les nouvelles du chantier. Désinscription à tout moment.</p>
+        <p class="info-note" style="margin-top:var(--s3)">Vos coordonnées servent uniquement à vous envoyer les nouvelles du chantier.</p>
+      </div>
+      <form class="form" id="subForm" novalidate>
+        <div class="field"><label for="sNom">Nom</label><input class="input" id="sNom" autocomplete="name" required aria-describedby="sNomErr"><span class="err" id="sNomErr"></span></div>
+        <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-size:var(--fs-small);font-weight:500;margin-bottom:var(--s2);padding:0">Recevoir par</legend>
+          <div class="radios">
+            <label><input type="radio" name="canal" value="whatsapp" checked> WhatsApp</label>
+            <label><input type="radio" name="canal" value="email"> Email</label>
+          </div></fieldset>
+        <div class="field"><label for="sContact" id="sContactLbl">Numéro WhatsApp</label><input class="input" id="sContact" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="sContactErr"><span class="err" id="sContactErr"></span></div>
+        <div><button class="btn btn-primary" type="submit">Recevoir les mises à jour</button></div>
+        <p class="status" id="subStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top"><p id="lbTitle"></p>
+    <button class="lb-btn" type="button" id="lbClose" aria-label="Fermer la galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <p class="lb-cap" id="lbCap" aria-live="polite"></p>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="logo" href="index.html">Mer et Soleil <small>Oran</small></a>
+        <p>Résidence en bord de mer · Akid Lotfi, Oran</p>
+      </div>
+      <nav aria-label="Pied de page"><ul>
+        <li><a href="index.html#residence">Résidence</a></li>
+        <li><a href="logements.html">Logements</a></li>
+        <li><a href="chantier.html">Chantier</a></li>
+        <li><a href="index.html#visite">Visite virtuelle</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul></nav>
+      <div class="foot-contact">
+        <a href="https://wa.me/213553875398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp</a>
+        <a href="tel:+213553875398">+213 553 87 53 98</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Mer et Soleil, Oran · Images de synthèse et plans non contractuels.</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/213553875398?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20r%C3%A9sidence%20Mer%20et%20Soleil." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+
+<script src="assets/js/access.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = MESApp, fmt = A.fmt, esc = A.esc;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ICON = {
+    'terminé': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'en cours': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V9l5-4 5 4v11M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    'à venir': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  var PILL = { 'terminé': ['done', 'Terminé'], 'en cours': ['now', 'En cours'], 'à venir': ['next', 'À venir'] };
+  var CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var DATA = null, gallery = [], gi = 0, opener = null;
+
+  function period(p) {
+    if (p.start === p.end) return fmt.date(p.end);
+    return fmt.date(p.start, { month: 'short', year: 'numeric' }) + ' → ' + fmt.date(p.end, { month: 'short', year: 'numeric' });
+  }
+  function photosOf(u) {
+    var found = (DATA.photosFound[u.month] || []), listed = u.photos || [], all = listed.slice();
+    found.forEach(function (p) { if (all.indexOf(p) < 0) all.push(p); });
+    return all.map(function (p) { return /^(https?:|\/|chantier\/)/.test(p) ? p : 'chantier/' + u.month + '/' + p; });
+  }
+
+  function render() {
+    var c = DATA, now = c.phases.filter(function (p) { return p.status === 'en cours'; });
+    $('#gPct').textContent = c.global + ' %';
+    $('#ring').setAttribute('aria-label', 'Avancement global : ' + c.global + ' %');
+    var off = 326.7 * (1 - c.global / 100);
+    if (RM) $('#ringFg').style.transition = 'none';
+    requestAnimationFrame(function () { $('#ringFg').style.strokeDashoffset = off; });
+    $('#kUpd').textContent = fmt.date(c.updatedAt);
+    $('#kDel').textContent = c.deliveryLabel || fmt.date(c.deliveryDate);
+    $('#kNow').textContent = now.length ? now.map(function (p) { return p.name; }).join(', ') : '—';
+
+    $('#bars').innerHTML = c.towers.map(function (t) {
+      return '<li><span class="lbl">Tour ' + t.id + '</span><div class="track" role="progressbar" aria-label="Tour ' + t.id + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + t.progress + '" aria-valuetext="' + t.progress + ' %"><i data-w="' + t.progress + '"></i></div><span class="pct">' + t.progress + ' %</span></li>';
+    }).join('');
+    requestAnimationFrame(function () { $$('#bars i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); });
+
+    var firstNow = true;
+    $('#tl').innerHTML = c.phases.map(function (p) {
+      var cls = p.status === 'terminé' ? 'done' : p.status === 'en cours' ? 'now' : '', pill = PILL[p.status] || PILL['à venir'];
+      var current = p.status === 'en cours' && firstNow; if (current) firstNow = false;
+      return '<li class="' + cls + '"' + (current ? ' aria-current="step"' : '') + '><span class="ico">' + (ICON[p.status] || ICON['à venir']) + '</span>' +
+        '<div class="card"><h3>' + esc(p.name) + ' <span class="pill ' + pill[0] + '">' + pill[1] + '</span></h3>' +
+        '<p class="dates">' + period(p) + '</p><p>' + esc(p.text) + '</p></div></li>';
+    }).join('');
+
+    var ups = c.updates.slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+    $('#journal').innerHTML = ups.map(function (u, ui) {
+      var ph = photosOf(u), gal = '';   // sans photo : le texte prend toute la largeur
+      if (ph.length) {
+        gal = ph.slice(0, 3).map(function (src, i) {
+          var extra = i === 2 && ph.length > 3 ? '<span class="more" aria-hidden="true">+' + (ph.length - 3) + '</span>' : '';
+          return '<button type="button" data-u="' + ui + '" data-i="' + i + '" aria-label="Agrandir la photo ' + (i + 1) + ' sur ' + ph.length + ' : ' + esc(u.title) + '">' +
+            '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">' + extra + '</button>';
+        }).join('');
+      }
+      return '<li class="upd' + (gal ? '' : ' seul') + '"><div><time datetime="' + u.date + '">' + fmt.month(u.month || u.date.slice(0, 7)) + '</time>' +
+        '<h3>' + esc(u.title) + '</h3><p>' + esc(u.text) + '</p></div>' + (gal ? '<div class="gal">' + gal + '</div>' : '') + '</li>';
+    }).join('') || '<li class="loading">Aucune mise à jour pour l’instant.</li>';
+    $$('.gal button').forEach(function (b) {
+      b.addEventListener('click', function () { openLb(ups[+b.dataset.u], +b.dataset.i, b); });
+      var img = b.querySelector('img');
+      img.addEventListener('error', function () { b.outerHTML = '<div class="ph">' + CAM + '<span>Photo indisponible</span></div>'; });
+    });
+  }
+
+  /* ---------- lightbox ---------- */
+  function openLb(u, i, btn) {
+    gallery = photosOf(u).map(function (src, k, all) { return { src: src, cap: u.title + ' — photo ' + (k + 1) + ' sur ' + all.length }; });
+    opener = btn; $('#lbTitle').textContent = fmt.month(u.month || u.date.slice(0, 7)) + ' · ' + u.title;
+    $('#lb').hidden = false; document.body.style.overflow = 'hidden'; show(i); $('#lbClose').focus();
+  }
+  function show(i) {
+    gi = (i + gallery.length) % gallery.length;
+    var g = gallery[gi], img = $('#lbImg');
+    img.src = g.src; img.alt = g.cap; $('#lbCap').textContent = g.cap;
+    $('#lbPrev').hidden = $('#lbNext').hidden = gallery.length < 2;
+  }
+  function closeLb() { $('#lb').hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', function () { show(gi - 1); });
+  $('#lbNext').addEventListener('click', function () { show(gi + 1); });
+  $('#lbStage').addEventListener('click', function (e) { if (e.target === this) closeLb(); });
+  addEventListener('keydown', function (e) {
+    if ($('#lb').hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') show(gi - 1);
+    else if (e.key === 'ArrowRight') show(gi + 1);
+    else if (e.key === 'Tab') {
+      var f = $$('button', $('#lb')).filter(function (b) { return !b.hidden; }), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  (function swipe() {
+    var x0 = null, y0 = 0, img = $('#lbImg');
+    $('#lbStage').addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || gallery.length < 2) return; x0 = e.clientX; y0 = e.clientY; });
+    $('#lbStage').addEventListener('pointermove', function (e) { if (x0 === null) return; img.style.transform = 'translateX(' + (e.clientX - x0) + 'px)'; });
+    function end(e) {
+      if (x0 === null) return; var dx = e.clientX - x0, dy = Math.abs(e.clientY - y0); x0 = null; img.style.transform = '';
+      if (Math.abs(dx) > 50 && Math.abs(dx) > dy) show(gi + (dx < 0 ? 1 : -1));
+    }
+    $('#lbStage').addEventListener('pointerup', end); $('#lbStage').addEventListener('pointercancel', end);
+  })();
+
+  /* ---------- subscribe ---------- */
+  $$('input[name="canal"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var mail = r.value === 'email' && r.checked; if (!r.checked) return;
+      var i = $('#sContact'); i.type = mail ? 'email' : 'tel'; i.inputMode = mail ? 'email' : 'tel'; i.autocomplete = mail ? 'email' : 'tel';
+      $('#sContactLbl').textContent = mail ? 'Adresse email' : 'Numéro WhatsApp';
+      $('#sContactErr').textContent = ''; i.removeAttribute('aria-invalid');
+    });
+  });
+  $$('#subForm .input').forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); var e = $('#' + i.id + 'Err'); if (e) e.textContent = ''; }); });
+  $('#subForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = $('#subStatus'), nom = $('#sNom'), ct = $('#sContact'), canal = $('input[name="canal"]:checked').value, ok = true;
+    st.className = 'status'; st.textContent = '';
+    function bad(i, m) { i.setAttribute('aria-invalid', 'true'); $('#' + i.id + 'Err').textContent = m; ok = false; }
+    if (nom.value.trim().length < 2) bad(nom, 'Indiquez votre nom.');
+    if (canal === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct.value.trim()) : !/^\+?\d{9,13}$/.test(ct.value.replace(/[\s.\-()]/g, ''))) bad(ct, canal === 'email' ? 'Adresse email invalide.' : 'Numéro invalide (ex. 0550 12 34 56).');
+    if (!ok) { $('#subForm [aria-invalid="true"]').focus(); return; }
+    var btn = this.querySelector('button'); btn.disabled = true;
+    MES.subscribe({ nom: nom.value.trim(), canal: canal, contact: ct.value.trim() }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) { st.classList.add('ok'); st.textContent = 'Envoyez le message ouvert dans WhatsApp pour confirmer votre inscription.'; $('#subForm').reset(); $('input[value="whatsapp"]').dispatchEvent(new Event('change')); return; }
+      st.classList.add('ko');
+      if (r.errors) { Object.keys(r.errors).forEach(function (k) { var i = k === 'nom' ? nom : ct; bad(i, r.errors[k]); }); }
+      else st.textContent = r.reason === 'rate' ? 'Trop de demandes depuis cette connexion. Réessayez plus tard.' : 'Envoi impossible pour le moment. Réessayez.';
+    });
+  });
+
+  /* ---------- data ---------- */
+  var sig = '';
+  function load() {
+    return A.Data.chantier().then(function (c) {
+      var s = JSON.stringify(c); if (s === sig) return; sig = s; DATA = c; render();
+    }).catch(function () { $('#journal').innerHTML = '<li class="loading">Impossible de charger les données. Lancez le site avec <code>python server.py</code>.</li>'; });
+  }
+  load();
+  setInterval(function () { if (!document.hidden && $('#lb').hidden) load(); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && $('#lb').hidden) load(); });
+  if ('BroadcastChannel' in window) new BroadcastChannel('mes-data').onmessage = function () { if ($('#lb').hidden) load(); };
+})();
+</script>
+<p class="demo-note" role="note"><b>Version de démonstration.</b> Prix, disponibilités et avancement du chantier sont des exemples.</p>
+</body>
+</html>
